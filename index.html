@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red.Coffee | เมาดิบ เมาทิพย์</title>
+  <style>
+    :root {
+      --bg-void: #060607;
+      --bg-surface: #0e0d0f;
+      --bg-elevated: #171518;
+      --bg-card: #1d1a1f;
+      --crimson: #c41e24;
+      --crimson-bright: #ff3b42;
+      --crimson-dim: rgba(196, 30, 36, 0.2);
+      --crimson-glow: rgba(196, 30, 36, 0.38);
+      --amber: #df964b;
+      --amber-soft: rgba(223, 150, 75, 0.14);
+      --text-primary: #f7f4ef;
+      --text-secondary: #b6aea4;
+      --text-muted: #7c746c;
+      --line: #2a262d;
+      --line-strong: #3d3642;
+      --ok: #2e7d32;
+      --ok-soft: rgba(46, 125, 50, 0.18);
+      --warn-soft: rgba(230, 126, 34, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 5%;
+      background: rgba(6, 6, 7, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(255, 59, 66, 0.45);
+    }
+
+    .brand-name { font-weight: 800; font-size: 1.25rem; }
+    .brand-name .dot { color: var(--crimson-bright); }
+
+    .topbar-cta {
+      background: var(--crimson);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      padding: 50px 5% 42px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(196, 30, 36, 0.28) 0%, rgba(196, 30, 36, 0.06) 38%, transparent 70%),
+        linear-gradient(180deg, #11090b 0%, var(--bg-void) 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid rgba(223, 150, 75, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero-logo-wrap {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--crimson-glow) 0%, transparent 72%);
+    }
+
+    .hero-logo {
+      position: relative;
+      z-index: 1;
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 59, 66, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 7vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 .highlight {
+      color: var(--crimson-bright);
+      text-shadow: 0 0 26px var(--crimson-glow);
+    }
+
+    .hero-lead {
+      max-width: 580px;
+      margin: 0 auto 22px;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-lead strong { color: var(--text-primary); }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .btn-hero-primary {
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 13px 22px;
+      border-radius: 10px;
+      box-shadow: 0 10px 24px var(--crimson-glow);
+    }
+
+    .btn-hero-ghost {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 13px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+    }
+
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .proof-item {
+      background: rgba(23, 21, 24, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 8px;
+    }
+
+    .proof-item strong { display: block; font-size: 0.9rem; }
+    .proof-item span { display: block; font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+    .container { max-width: 780px; margin: 0 auto; padding: 26px 5% 0; }
+    .section-block { margin-bottom: 28px; }
+    .section-header { margin-bottom: 14px; }
+
+    .section-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--crimson-bright);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-title { font-size: 1.35rem; font-weight: 800; line-height: 1.25; }
+    .section-desc { font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px; }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .pillar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .pillar-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--crimson-dim);
+      color: var(--crimson-bright);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .pillar-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .pillar-card p { font-size: 0.85rem; color: var(--text-secondary); }
+
+    .craft-banner {
+      background: linear-gradient(145deg, #171113 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    .taste-tag {
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .taste-tag.accent {
+      border-color: rgba(223, 150, 75, 0.45);
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .builder-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .step-group { margin-bottom: 22px; }
+
+    .step-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .step-label strong { font-size: 0.95rem; color: var(--amber); }
+    .step-label span { font-size: 0.76rem; color: var(--text-muted); }
+
+    .option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .process-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .roast-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+    @media (min-width: 600px) {
+      .option-grid { grid-template-columns: repeat(4, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 640px) {
+      .roast-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .choice-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      color: var(--text-primary);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .choice-btn.active {
+      border-color: var(--crimson-bright);
+      background: linear-gradient(160deg, rgba(196, 30, 36, 0.22) 0%, var(--bg-card) 100%);
+      box-shadow: 0 0 0 1px var(--crimson-bright);
+    }
+
+    .choice-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .choice-title { font-weight: 700; font-size: 0.94rem; }
+
+    .choice-chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+    }
+
+    .choice-btn.active .choice-chip { background: var(--crimson); color: #fff; }
+    .choice-sub { display: block; font-size: 0.76rem; color: var(--text-secondary); line-height: 1.4; }
+
+    .visual-card { padding: 0; overflow: hidden; }
+
+    .visual-card img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.86);
+    }
+
+    .visual-card.active img { filter: brightness(1.04); }
+    .visual-body { padding: 10px 12px 12px; }
+
+    .sim-panel {
+      background: #141216;
+      border: 1px dashed rgba(223, 150, 75, 0.5);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .sim-panel label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .sim-panel input { margin-top: 3px; accent-color: var(--crimson-bright); flex-shrink: 0; }
+    .sim-panel strong { color: var(--text-primary); }
+
+    .summary-box {
+      background: var(--bg-void);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.88rem;
+      gap: 12px;
+    }
+
+    .summary-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .summary-item span { color: var(--text-muted); }
+    .summary-item strong { text-align: right; }
+
+    .rule-note {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--crimson-bright);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 16px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 26px var(--crimson-glow);
+    }
+
+    #order-tracker {
+      display: none;
+      margin-top: 18px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .tracker-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .order-code { font-weight: 800; color: var(--amber); }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .badge-pending { background: var(--warn-soft); color: #ffb74d; border: 1px solid rgba(230, 126, 34, 0.45); }
+    .badge-ready { background: var(--ok-soft); color: #81c784; border: 1px solid rgba(46, 125, 50, 0.5); }
+
+    .btn-pay {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    .btn-pay:disabled { background: #252228; color: #776f7d; cursor: not-allowed; }
+    .btn-pay.ready { background: var(--ok); color: #fff; cursor: pointer; }
+
+    .admin-sim {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .btn-approve {
+      background: var(--bg-card);
+      color: var(--amber);
+      border: 1px solid rgba(223, 150, 75, 0.55);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      background: rgba(10, 9, 12, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line-strong);
+      padding: 10px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sticky-meta { min-width: 0; }
+    .sticky-meta strong { display: block; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sticky-meta span { display: block; font-size: 0.73rem; color: var(--amber); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .sticky-btn {
+      background: var(--crimson);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .sticky-bar { display: none; }
+      body { padding-bottom: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#top" class="brand-link">
+      <img src="logo.png" alt="Red.Coffee Logo" class="brand-icon" onerror="this.style.display='none'" />
+      <span class="brand-name">Red<span class="dot">.</span>Coffee</span>
+    </a>
+    <a href="#order-builder" class="topbar-cta">สั่งทำ / เลือกสเปก</a>
+  </header>
+
+  <section class="hero" id="top">
+    <span class="hero-eyebrow">Small-Batch • Dark & Fermented Craft</span>
+
+    <div class="hero-logo-wrap">
+      <img src="logo.png" alt="Red.Coffee" class="hero-logo" onerror="this.style.display='none'" />
+    </div>
+
+    <h1><span class="highlight">เมาดิบ เมาทิพย์</span><br />ต้อง Red.Coffee</h1>
+
+    <p class="hero-lead">
+      งานทำมือสาย <strong>Dark</strong> ที่รวม <strong>Specialty Coffee พันธุ์หายาก</strong> กับกระบวนการ <strong>หมักยีสต์</strong> เอกลักษณ์เฉพาะตัว — เก็บความลับของสูตรไว้ให้สัมผัสในแก้วเดียว
+    </p>
+
+    <div class="hero-actions">
+      <a href="#order-builder" class="btn-hero-primary">เลือกสเปก & กดสั่งเลย</a>
+      <a href="#why-red" class="btn-hero-ghost">ทำไมต้องสายนี้</a>
+    </div>
+
+    <div class="proof-strip">
+      <div class="proof-item"><strong>100% Handcrafted</strong><span>ทำมือทุกขั้นตอน</span></div>
+      <div class="proof-item"><strong>Rare & Yeast</strong><span>พันธุ์หายาก • หมักยีสต์</span></div>
+      <div class="proof-item"><strong>Dark Signature</strong><span>เข้ม ลุ่มลึก มีมิติ</span></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section-block" id="why-red">
+      <div class="section-header">
+        <span class="section-kicker">The Signature Edge</span>
+        <h2 class="section-title">ไม่ได้ทำมาให้เหมือนใคร แต่ทำมาให้จำได้ตั้งแต่จิบแรก</h2>
+        <p class="section-desc">ตัดทอนความจำเจของกาแฟทั่วไป เน้นความเข้มข้น ความซับซ้อน และคาแรกเตอร์ที่ชัดเจน</p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <div class="pillar-badge">01</div>
+          <h3>กาแฟสาย Dark ตัวจริง</h3>
+          <p>โดดเด่นด้วยความเข้ม บอดี้หนัก และมิติรสชาติที่ดุดัน ไม่จืดชืด ไม่กลืนไปกับกระแส</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-badge">02</div>
+          <h3>พันธุ์หายาก & หมักยีสต์</h3>
+          <p>คัดสรรสายพันธุ์พิเศษผสานกระบวนการหมักยีสต์ที่สร้างความลึกและกลิ่นอายเฉพาะตัว โดยไม่เปิดเผยสูตรลับ</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-badge">03</div>
+          <h3>งานทำมือตามคิวผลิต</h3>
+          <p>ดูแลทีละล็อตอย่างพิถีพิถัน เลือกได้ทั้งสารกาแฟ คั่วอ่อน-กลาง-เข้ม และกาแฟดริป</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="craft-banner">
+        <span class="section-kicker">Flavor & Format</span>
+        <h2 class="section-title">คาแรกเตอร์รสชาติ & ตัวเลือกที่จัดเองได้</h2>
+        <p class="section-desc">ผสานความเข้มข้นสไตล์ Dark เข้ากับมิติความหอมและรสสัมผัสที่ซับซ้อนขึ้นจากกระบวนการหมัก</p>
+        <div class="tag-row">
+          <span class="taste-tag accent">เมาดิบ • เมาทิพย์</span>
+          <span class="taste-tag">Dark Chocolate</span>
+          <span class="taste-tag">Fermented Fruit & Winey</span>
+          <span class="taste-tag">Heavy & Velvety Body</span>
+          <span class="taste-tag">สารกาแฟ / อ่อน / กลาง / เข้ม / ดริป</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="order-builder">
+      <div class="section-header">
+        <span class="section-kicker">Custom Order & Queue</span>
+        <h2 class="section-title">กำหนดสเปกคำสั่งซื้อของคุณ</h2>
+        <p class="section-desc">เลือกสายพันธุ์ กระบวนการ และรูปแบบที่ต้องการ — หากมีสต็อกพร้อมส่งชำระได้ทันที หรือรอร้านยืนยันคิวผลิตก่อนชำระเงิน</p>
+      </div>
+
+      <div class="builder-card">
+        <div class="step-group">
+          <div class="step-label">
+            <strong>1. เลือกสายพันธุ์ (Varietal)</strong>
+            <span>4 สายพันธุ์</span>
+          </div>
+          <div class="option-grid" id="varietal-group">
+            <button type="button" class="choice-btn active" data-val="Geisha">
+              <div class="choice-top"><span class="choice-title">Geisha</span><span class="choice-chip">Rare</span></div>
+              <span class="choice-sub">กลิ่นซับซ้อน มีมิติโดดเด่น</span>
+            </button>
+            <button type="button" class="choice-btn" data-val="Bourbon">
+              <div class="choice-top"><span class="choice-title">Bourbon</span><span class="choice-chip">Classic</span></div>
+              <span class="choice-sub">หวานฉ่ำ บอดี้แน่นกลมกล่อม</span>
+            </button>
+            <button type="button" class="choice-btn" data-val="Typica">
+              <div class="choice-top"><span class="choice-title">Typica</span><span class="choice-chip">Heritage</span></div>
+              <span class="choice-sub">โครงสร้างชัด สะอาด ลุ่มลึก</span>
+            </button>
+            <button type="button" class="choice-btn" data-val="Catimor">
+              <div class="choice-top"><span class="choice-title">Catimor</span><span class="choice-chip">Bold</span></div>
+              <span class="choice-sub">เข้มข้น ดุดัน สู้รสนมและน้ำแข็ง</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="step-group">
+          <div class="step-label">
+            <strong>2. เลือกกระบวนการ (Process)</strong>
+            <span>หมักยีสต์ หรือ ธรรมดา</span>
+          </div>
+          <div class="process-grid" id="process-group">
+            <button type="button" class="choice-btn active" data-val="หมักยีสต์ (Yeast Fermented)">
+              <div class="choice-top"><span class="choice-title">หมักยีสต์สูตรเฉพาะ</span><span class="choice-chip">Signature</span></div>
+              <span class="choice-sub">เพิ่มมิติกลิ่นและรสสัมผัสลึกขึ้น สไตล์เมาดิบ เมาทิพย์</span>
+            </button>
+            <button type="button" class="choice-btn" data-val="ธรรมดา (Classic Process)">
+              <div class="choice-top"><span class="choice-title">กระบวนการธรรมดา</span><span class="choice-chip">Pure</span></div>
+              <span class="choice-sub">เน้นความตรงไปตรงมาและตัวตนของเมล็ดสายพันธุ์</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="step-group">
+          <div class="step-label">
+            <strong>3. รูปแบบและระดับการคั่ว</strong>
+            <span>สารกาแฟ • คั่ว • ดริป</span>
+          </div>
+          <div class="roast-grid" id="roast-group">
+            <button type="button" class="choice-btn visual-card" data-val="สารกาแฟ (Green Bean)">
+              <img src="https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?auto=format&fit=crop&w=500&q=80" alt="สารกาแฟ" />
+              <div class="visual-body">
+                <div class="choice-top"><span class="choice-title">สารกาแฟ</span><span class="choice-chip">Raw</span></div>
+                <span class="choice-sub">สำหรับผู้คั่วหรือโรงคั่ว</span>
+              </div>
+            </button>
+            <button type="button" class="choice-btn visual-card" data-val="คั่วอ่อน (Light Roast)">
+              <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=500&q=80" alt="คั่วอ่อน" />
+              <div class="visual-body">
+                <div class="choice-top"><span class="choice-title">คั่วอ่อน</span><span class="choice-chip">Light</span></div>
+                <span class="choice-sub">เปรี้ยวผลไม้ กลิ่นหอมชัด</span>
+              </div>
+            </button>
+            <button type="button" class="choice-btn visual-card" data-val="คั่วกลาง (Medium Roast)">
+              <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=500&q=80" alt="คั่วกลาง" />
+              <div class="visual-body">
+                <div class="choice-top"><span class="choice-title">คั่วกลาง</span><span class="choice-chip">Medium</span></div>
+                <span class="choice-sub">สมดุล หวานละมุน ชงง่าย</span>
+              </div>
+            </button>
+            <button type="button" class="choice-btn visual-card active" data-val="คั่วเข้ม (Dark Roast)">
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80" alt="คั่วเข้ม" />
+              <div class="visual-body">
+                <div class="choice-top"><span class="choice-title">คั่วเข้ม</span><span class="choice-chip">Dark</span></div>
+                <span class="choice-sub">เข้มข้น บอดี้หนัก ลายเซ็นสาย Dark</span>
+              </div>
+            </button>
+            <button type="button" class="choice-btn visual-card" data-val="กาแฟสำหรับดริป (Drip Coffee)">
+              <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=80" alt="กาแฟสำหรับดริป" />
+              <div class="visual-body">
+                <div class="choice-top"><span class="choice-title">กาแฟสำหรับดริป</span><span class="choice-chip">Drip</span></div>
+                <span class="choice-sub">พร้อมชง สะดวก พกพาง่าย</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="sim-panel">
+          <label>
+            <input type="checkbox" id="instock-toggle" />
+            <span><strong>[โหมดทดสอบระบบ]</strong> จำลองว่าสเปกที่เลือก <strong>"มีสินค้าพร้อมส่งอยู่ในสต็อก"</strong> (หากไม่ติ๊ก = สั่งผลิตตามคำสั่งซื้อ ต้องรอร้านกดให้ชำระเงินก่อน)</span>
+          </label>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-item"><span>สายพันธุ์</span><strong id="sum-varietal">Geisha</strong></div>
+          <div class="summary-item"><span>กระบวนการ</span><strong id="sum-process">หมักยีสต์ (Yeast Fermented)</strong></div>
+          <div class="summary-item"><span>รูปแบบ / ระดับการคั่ว</span><strong id="sum-roast">คั่วเข้ม (Dark Roast)</strong></div>
+          <div class="summary-item"><span>ราคา</span><strong>แจ้งยืนยันตามรอบผลิต / สต็อก</strong></div>
+        </div>
+
+        <div class="rule-note">
+          <strong>กติกาการสั่งซื้อ:</strong> กดส่งคำสั่งซื้อเข้าระบบก่อนได้ทันที — หากมีสินค้ารออยู่แล้วจะชำระเงินได้เลย แต่หากเป็นการผลิตตามคำสั่งซื้อ ปุ่มชำระเงินจะเปิดเมื่อทางร้านตรวจสอบและกดอนุมัติให้ชำระเงินครับ
+        </div>
+
+        <button type="button" class="btn-submit" id="submit-order-btn">ส่งคำสั่งซื้อเข้าระบบ</button>
+
+        <div id="order-tracker">
+          <div class="tracker-head">
+            <span>ติดตามสถานะคำสั่งซื้อ</span>
+            <span class="order-code">#RED-001</span>
+          </div>
+          <div id="status-content"></div>
+          <button type="button" class="btn-pay" id="pay-btn" disabled>ชำระเงิน (รอร้านกดอนุญาต)</button>
+          <div class="admin-sim" id="admin-box">
+            <span>[จำลองฝั่งร้านค้า] ตรวจสอบคิวผลิตเรียบร้อยแล้ว?</span>
+            <button type="button" class="btn-approve" id="approve-pay-btn">กดอนุญาตให้ชำระเงิน</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-bar">
+    <div class="sticky-meta">
+      <strong id="sticky-spec">Geisha • หมักยีสต์ • คั่วเข้ม</strong>
+      <span>พร้อมส่งจ่ายทันที / สั่งผลิตยืนยันก่อนจ่าย</span>
+    </div>
+    <a href="#order-builder" class="sticky-btn">กดสั่งซื้อ</a>
+  </div>
+
+  <script>
+    const state = {
+      varietal: 'Geisha',
+      process: 'หมักยีสต์ (Yeast Fermented)',
+      roast: 'คั่วเข้ม (Dark Roast)'
+    };
+
+    const stickySpec = document.getElementById('sticky-spec');
+
+    function updateStickyBar() {
+      const shortProcess = state.process.startsWith('หมักยีสต์') ? 'หมักยีสต์' : 'ธรรมดา';
+      const shortRoast = state.roast.split(' (')[0];
+      stickySpec.textContent = `${state.varietal} • ${shortProcess} • ${shortRoast}`;
+    }
+
+    function bindSelector(containerId, key, summaryId) {
+      const container = document.getElementById(containerId);
+      const buttons = container.querySelectorAll('.choice-btn');
+      const summaryEl = document.getElementById(summaryId);
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state[key] = btn.getAttribute('data-val');
+          summaryEl.textContent = state[key];
+          updateStickyBar();
+        });
+      });
+    }
+
+    bindSelector('varietal-group', 'varietal', 'sum-varietal');
+    bindSelector('process-group', 'process', 'sum-process');
+    bindSelector('roast-group', 'roast', 'sum-roast');
+    updateStickyBar();
+
+    const submitBtn = document.getElementById('submit-order-btn');
+    const tracker = document.getElementById('order-tracker');
+    const statusContent = document.getElementById('status-content');
+    const payBtn = document.getElementById('pay-btn');
+    const adminBox = document.getElementById('admin-box');
+    const approvePayBtn = document.getElementById('approve-pay-btn');
+    const instockToggle = document.getElementById('instock-toggle');
+
+    function unlockPayment(message) {
+      statusContent.innerHTML = `
+        <div class="badge badge-ready">READY_TO_PAY • ชำระเงินได้แล้ว</div>
+        <p style="font-size: 0.88rem; color: var(--text-secondary);">${message}</p>
+      `;
+      payBtn.disabled = false;
+      payBtn.classList.add('ready');
+      payBtn.textContent = 'ดำเนินการชำระเงินตอนนี้';
+      adminBox.style.display = 'none';
+    }
+
+    submitBtn.addEventListener('click', () => {
+      tracker.style.display = 'block';
+      tracker.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      const specText = `${state.varietal} | ${state.process} | ${state.roast}`;
+
+      if (instockToggle.checked) {
+        unlockPayment(`รายการ <strong>${specText}</strong> มีสินค้าพร้อมส่งในสต็อก คุณสามารถกดชำระเงินได้ทันทีครับ`);
+      } else {
+        statusContent.innerHTML = `
+          <div class="badge badge-pending">PENDING_APPROVAL • รอร้านกดให้ชำระเงิน</div>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);">รับคำสั่งผลิตตามสเปก <strong>${specText}</strong> แล้ว ระบบล็อกปุ่มชำระเงินไว้ชั่วคราวจนกว่าทางร้านจะตรวจสอบและกดอนุญาตให้ชำระเงินครับ</p>
+        `;
+        payBtn.disabled = true;
+        payBtn.classList.remove('ready');
+        payBtn.textContent = 'ชำระเงิน (รอร้านกดอนุญาต)';
+        adminBox.style.display = 'flex';
+      }
+    });
+
+    approvePayBtn.addEventListener('click', () => {
+      unlockPayment('ทางร้านตรวจสอบคิวผลิตและกดอนุญาตให้ชำระเงินเรียบร้อยแล้ว กดปุ่มด้านล่างเพื่อชำระเงินได้เลยครับ');
+    });
+
+    payBtn.addEventListener('click', () => {
+      if (!payBtn.disabled) {
+        alert('ในขั้นถัดไป ปุ่มนี้จะพาไปหน้าแจ้งยอดโอน / แนบสลิป และเชื่อมต่อฐานข้อมูลจริงครับ');
+      }
+    });
+  </script>
+</body>
+</html>
