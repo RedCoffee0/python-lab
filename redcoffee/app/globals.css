@@ -107,3 +107,42 @@ button,a{font:inherit}button{color:inherit;cursor:pointer}a{color:inherit;text-d
   .intro{transition:none!important}
   [data-reveal]{filter:none;will-change:auto}
 }
+
+
+/* ONYX-INSPIRED EXPERIENCE PASS 01 — editorial utility bar + deliberate navigation */
+.announcement-bar{
+  height:30px;position:fixed;z-index:32;top:0;left:0;right:0;
+  display:flex;align-items:center;justify-content:center;gap:28px;
+  padding:0 6%;background:#a83b36;color:#fff8ef;
+  font:8px var(--mono);letter-spacing:.16em;text-transform:uppercase;
+}
+.announcement-bar button{
+  border:0;border-bottom:1px solid rgba(255,248,239,.65);padding:2px 0;
+  background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;
+}
+.announcement-bar button span{padding-left:8px;display:inline-block;transition:transform .3s}
+.announcement-bar button:hover span{transform:translate(3px,-2px)}
+.header{top:30px}
+.header-scrolled{background:rgba(15,15,14,.96)}
+.menu-button{display:block;cursor:pointer}
+.menu-button span{transition:transform .35s ease,width .35s ease}
+.menu-button[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu-button[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+@media(min-width:651px){
+  .nav.nav-open{
+    position:absolute;top:82px;right:5.5%;left:auto;width:min(460px,88vw);
+    padding:34px 38px;background:rgba(17,17,15,.98);border:1px solid rgba(235,225,211,.16);
+    display:grid;grid-template-columns:1fr 1fr;gap:0 28px;
+    box-shadow:0 24px 70px rgba(0,0,0,.32);backdrop-filter:blur(20px);
+    animation:menuReveal .42s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .nav.nav-open button{padding:15px 0;text-align:left;border-bottom:1px solid rgba(235,225,211,.12);font-size:11px}
+}
+@media(max-width:650px){
+  .announcement-bar{height:28px;gap:10px;padding:0 3%;font-size:6px;letter-spacing:.09em}
+  .announcement-bar button{font-size:6px}
+  .header{top:28px}
+  .nav{top:94px}
+}
+@keyframes menuReveal{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.nav.nav-open{animation:none}}
