@@ -1,252 +1,207 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { FormEvent } from "react";
 
 type Language = "TH" | "EN";
-type Category = "All" | "Green" | "Roasted" | "Drip";
+type Category = "ALL" | "GREEN" | "ROAST" | "DRIP";
 
-const copy = {
+const content = {
   TH: {
-    nav: ["ต้นกำเนิด", "การทดลอง", "คอลเลกชัน", "แนวคิด"],
-    eyebrow: "SPECIALTY COFFEE · THAILAND",
-    heroLine1: "DARKNESS",
-    heroLine2: "HAS AN",
-    heroLine3: "ORIGIN.",
-    heroText: "ทุกเมล็ดมีจุดเริ่มต้น ทุกกระบวนการทิ้งร่องรอย และทุกความมืดมีเรื่องราวของมัน",
-    explore: "สำรวจโลกของเรา",
-    story: "เรื่องราวของ REd.",
-    introKicker: "NOT JUST A CUP. A POINT OF VIEW.",
-    introTitle: "เราไม่ได้ตามหาความสมบูรณ์แบบ\nเราออกเดินทางเพื่อค้นพบมัน",
-    introBody: "REd.Coffee คือพื้นที่ของกาแฟที่มีตัวตน ตั้งแต่ผลเชอร์รีบนต้น การคัดเลือก การแปรรูป ไปจนถึงเมล็ดกาแฟในมือคุณ เราเชื่อในความใส่ใจ ความโปร่งใส และความกล้าที่จะทดลอง",
-    originLabel: "01 / ORIGIN",
-    originTitle: "ทุกอย่างเริ่มต้น\nจากแหล่งกำเนิด",
-    originBody: "เราให้ความสำคัญกับสายพันธุ์ แหล่งปลูก ฤดูกาล และผู้คนเบื้องหลังเมล็ดกาแฟ รายละเอียดของแต่ละล็อตจะถูกบันทึกตามข้อมูลที่ตรวจสอบได้",
-    processLabel: "02 / PROCESS",
-    processTitle: "จากเชอร์รี\nสู่ตัวตนของเมล็ด",
-    processBody: "คัดผล · หมัก · ตาก · สีสาร · คั่ว ทุกขั้นตอนเปลี่ยนบุคลิกของกาแฟ เราบันทึกสิ่งที่ทำจริง เรียนรู้จากผลลัพธ์ และไม่แต่งเรื่องให้เมล็ดกาแฟ",
-    collectionLabel: "03 / THE COLLECTION",
-    collectionTitle: "ล็อตเล็ก\nรายละเอียดไม่เล็ก",
-    collectionBody: "คอลเลกชันจะเติบโตไปพร้อมกับวัตถุดิบและความพร้อมของเรา ข้อมูลสินค้าและสถานะจำหน่ายจะแสดงเมื่อผ่านการยืนยันแล้ว",
-    all: "ทั้งหมด",
-    green: "สารกาแฟ",
-    roasted: "เมล็ดคั่ว",
-    drip: "ดริป",
-    planned: "หมวดสินค้าที่วางแผนไว้",
-    lotLabel: "04 / LIMITED LOT",
-    lotTitle: "ไม่ใช่กาแฟที่มีตลอดไป",
-    lotBody: "เราเริ่มจากล็อตเล็กที่ดูแลได้จริง เมื่อมีล็อตพร้อมจำหน่าย เราจะเปิดเผยข้อมูล ปริมาณ และช่วงเวลาสั่งซื้ออย่างชัดเจน",
-    notify: "รับข่าวสารล็อตใหม่",
-    manifesto: "OUR PHILOSOPHY",
-    manifestoTitle: "RAW IN SPIRIT.\nREFINED BY CRAFT.",
-    manifestoBody: "ความดิบไม่ใช่การละเลยรายละเอียด แต่คือความซื่อตรงต่อวัตถุดิบและกระบวนการ ความลึกลับไม่ใช่การปิดบัง แต่คือพื้นที่ให้ค้นพบ",
-    footerLine: "กาแฟมีต้นกำเนิด เรื่องราวก็เช่นกัน",
-    footerNote: "A work in progress. Built with intention.",
-    close: "ปิด",
-    email: "อีเมลของคุณ",
-    send: "ลงทะเบียนความสนใจ",
-    formNote: "แบบฟอร์มนี้เป็นตัวอย่างหน้าตาเว็บไซต์ ยังไม่ได้เชื่อมต่อระบบจัดเก็บข้อมูลหรือส่งอีเมล",
-    formSuccess: "ได้รับข้อมูลตัวอย่างในหน้านี้แล้ว — ยังไม่มีการส่งข้อมูลไปยังเซิร์ฟเวอร์",
-    skip: "ข้าม",
-    enter: "เข้าสู่ REd.",
+    nav: ["ต้นทาง", "การแปรรูป", "ล็อตกาแฟ", "แนวคิด"],
+    enter: "เข้าสู่สวนกาแฟ", skip: "ข้ามบทนำ", scroll: "เลื่อนเพื่อค้นพบ",
+    eyebrow: "CHIANG MAI · THAILAND · SPECIALTY COFFEE",
+    heroA: "BORN FROM", heroB: "THE", heroC: "DARK.",
+    heroText: "ก่อนจะเป็นกาแฟหนึ่งแก้ว มันเคยเป็นผลเชอร์รี เป็นฤดูกาล เป็นมือของคนปลูก และเป็นการทดลองที่ไม่มีทางลัด",
+    discover: "ค้นพบต้นกำเนิด", chapter: "บทที่",
+    introLabel: "THE ORIGIN / 01", introTitle: "เรื่องราวไม่ได้เริ่มต้นที่โรงคั่ว", introBody: "แต่มันเริ่มจากต้นกาแฟ อากาศบนพื้นที่สูง ผลเชอร์รีที่สุกพอดี และการตัดสินใจเล็ก ๆ ที่ส่งผลต่อรสชาติในวันข้างหน้า",
+    originKicker: "01 — THE LAND", originTitle: "ดิน น้ำ อากาศ และเวลา", originBody: "REd.Coffee เริ่มต้นจากการทำความเข้าใจวัตถุดิบที่มีอยู่จริงในมือเรา บันทึกสายพันธุ์ แหล่งปลูก ฤดูกาล และรายละเอียดของแต่ละล็อต โดยไม่เติมเรื่องราวที่ตรวจสอบไม่ได้",
+    processKicker: "02 — THE CRAFT", processTitle: "ทุกขั้นตอนทิ้งร่องรอย", processBody: "คัดผลเชอร์รี · หมัก · ตาก · สีสาร · คัดเมล็ด · คั่ว เราต้องการทดลองอย่างมีระบบ วัดผล และบันทึกสิ่งที่เกิดขึ้นจริง ตั้งแต่ผลสดจนถึงเมล็ดกาแฟ",
+    step1: "คัดผล", step2: "หมัก", step3: "ตาก", step4: "สีสาร", step5: "คั่ว",
+    lotKicker: "03 — THE LOT", lotTitle: "ล็อตเล็ก แต่มีที่มา", lotBody: "เราเลือกทำในปริมาณที่ดูแลได้ แต่ละล็อตควรมีรหัส ประวัติการแปรรูป ปริมาณ และสถานะที่ชัดเจน เมื่อพร้อมจำหน่ายจึงค่อยเปิดรับคำสั่งซื้อ",
+    collectionKicker: "04 — THE COLLECTION", collectionTitle: "จากสารกาแฟ สู่ประสบการณ์ในมือคุณ",
+    collectionBody: "หมวดสินค้าที่กำลังพัฒนา ยังไม่มีสินค้าเปิดจำหน่ายในขณะนี้",
+    all: "ทั้งหมด", green: "สารกาแฟ", roast: "เมล็ดคั่ว", drip: "ดริป",
+    planned: "อยู่ในแผนพัฒนา", unavailable: "ยังไม่มีสินค้าเปิดจำหน่าย",
+    transparency: "05 — NO FICTION", transparencyTitle: "เราไม่สร้างเรื่องให้เมล็ดกาแฟ", transparencyBody: "แหล่งปลูก สายพันธุ์ กระบวนการ และข้อมูลล็อต จะเผยแพร่เมื่อมีข้อมูลจริงและตรวจสอบได้ ความโปร่งใสไม่ใช่คำโฆษณา แต่เป็นวิธีทำงาน",
+    ctaKicker: "FOLLOW THE NEXT HARVEST", ctaTitle: "ล็อตต่อไปจะเริ่มต้นเมื่อพร้อม", ctaBody: "ติดตามความคืบหน้าของ REd.Coffee และการทดลองจากสวนถึงเมล็ดกาแฟ",
+    cta: "ดูแนวทางล็อตกาแฟ", modalTitle: "ล็อตกาแฟของ REd.Coffee", modalBody: "ขณะนี้ยังไม่มีล็อตที่เปิดรับจองหรือจำหน่าย หน้านี้จะแสดงรายละเอียดแหล่งที่มา กระบวนการ ปริมาณคงเหลือ และช่วงเวลาสั่งซื้อเมื่อมีข้อมูลยืนยันแล้ว", modalClose: "เข้าใจแล้ว",
+    footer: "กาแฟมีต้นกำเนิด เรื่องราวก็เช่นกัน", back: "กลับขึ้นด้านบน",
+    badge: "กำลังพัฒนา · ยังไม่เปิดจำหน่าย"
   },
   EN: {
-    nav: ["Origin", "Experiments", "Collection", "Philosophy"],
-    eyebrow: "SPECIALTY COFFEE · THAILAND",
-    heroLine1: "DARKNESS",
-    heroLine2: "HAS AN",
-    heroLine3: "ORIGIN.",
-    heroText: "Every bean begins somewhere. Every process leaves a trace. Every darkness has a story.",
-    explore: "Explore our world",
-    story: "The REd. story",
-    introKicker: "NOT JUST A CUP. A POINT OF VIEW.",
-    introTitle: "We are not chasing perfection.\nWe are setting out to discover it.",
-    introBody: "REd.Coffee is a place for coffee with character — from cherry selection and processing to the bean in your hands. We believe in care, transparency, and the courage to experiment.",
-    originLabel: "01 / ORIGIN",
-    originTitle: "Everything begins\nat the source.",
-    originBody: "We care about cultivar, growing place, season, and the people behind each coffee. Every lot will carry details grounded in information we can verify.",
-    processLabel: "02 / PROCESS",
-    processTitle: "From cherry\nto character.",
-    processBody: "Select · Ferment · Dry · Mill · Roast. Each step shapes a coffee’s personality. We document what we do, learn from the outcome, and never invent a story for a bean.",
-    collectionLabel: "03 / THE COLLECTION",
-    collectionTitle: "Small lots.\nNo small details.",
-    collectionBody: "The collection will grow with our harvest and capacity. Product details and availability will appear only when they are verified.",
-    all: "All",
-    green: "Green",
-    roasted: "Roasted",
-    drip: "Drip",
-    planned: "Planned product categories",
-    lotLabel: "04 / LIMITED LOT",
-    lotTitle: "Not here forever.",
-    lotBody: "We begin with small lots we can genuinely care for. When a lot is ready, its details, quantity, and order window will be shared clearly.",
-    notify: "Hear about new lots",
-    manifesto: "OUR PHILOSOPHY",
-    manifestoTitle: "RAW IN SPIRIT.\nREFINED BY CRAFT.",
-    manifestoBody: "Raw does not mean careless. It means honest about the material and the process. Mystery is not concealment; it is room for discovery.",
-    footerLine: "Coffee has an origin. So does every story.",
-    footerNote: "A work in progress. Built with intention.",
-    close: "Close",
-    email: "Your email",
-    send: "Register interest",
-    formNote: "This is a front-end demonstration. It is not connected to a database or email service.",
-    formSuccess: "Demo interaction complete — no information has been sent to a server.",
-    skip: "Skip",
-    enter: "Enter REd.",
-  },
+    nav: ["Origin", "Process", "Coffee Lots", "Philosophy"],
+    enter: "Enter the garden", skip: "Skip intro", scroll: "SCROLL TO DISCOVER",
+    eyebrow: "CHIANG MAI · THAILAND · SPECIALTY COFFEE",
+    heroA: "BORN FROM", heroB: "THE", heroC: "DARK.",
+    heroText: "Before it becomes a cup of coffee, it is a cherry, a season, a grower's hands, and an experiment with no shortcuts.",
+    discover: "Discover the origin", chapter: "CHAPTER",
+    introLabel: "THE ORIGIN / 01", introTitle: "The story doesn't begin at the roastery.", introBody: "It begins with the coffee tree, the highland climate, a perfectly ripe cherry, and small decisions that shape what comes next.",
+    originKicker: "01 — THE LAND", originTitle: "Soil, water, air, and time.", originBody: "REd.Coffee starts by understanding the material we actually have. We document varieties, growing places, seasons, and each lot without inventing details we cannot verify.",
+    processKicker: "02 — THE CRAFT", processTitle: "Every step leaves a trace.", processBody: "Cherry selection · Fermentation · Drying · Milling · Sorting · Roasting. We experiment with intent, measure outcomes, and record what really happens from fresh cherry to coffee bean.",
+    step1: "SELECT", step2: "FERMENT", step3: "DRY", step4: "MILL", step5: "ROAST",
+    lotKicker: "03 — THE LOT", lotTitle: "Small lots. Clear origins.", lotBody: "We work at a scale we can care for. Every lot should have an ID, processing history, quantity, and clear status. Orders open only when a lot is ready.",
+    collectionKicker: "04 — THE COLLECTION", collectionTitle: "From green coffee to a ritual in your hands.",
+    collectionBody: "Product categories in development. Nothing is available for purchase yet.",
+    all: "ALL", green: "GREEN", roast: "ROASTED", drip: "DRIP",
+    planned: "IN DEVELOPMENT", unavailable: "NO PRODUCTS AVAILABLE FOR PURCHASE",
+    transparency: "05 — NO FICTION", transparencyTitle: "We won't invent a story for a bean.", transparencyBody: "Origin, variety, process, and lot details will be published only when verified. Transparency is not a slogan. It is a way of working.",
+    ctaKicker: "FOLLOW THE NEXT HARVEST", ctaTitle: "The next lot begins when it's ready.", ctaBody: "Follow REd.Coffee as we experiment from the garden to the green bean.",
+    cta: "Explore our lot philosophy", modalTitle: "REd.Coffee lots", modalBody: "No coffee lots are currently open for reservation or sale. When verified, this space will show origin, processing, available quantity, and the order window.", modalClose: "Understood",
+    footer: "Coffee has an origin. So does every story.", back: "BACK TO TOP",
+    badge: "IN DEVELOPMENT · NOT FOR SALE"
+  }
 };
 
-const categories: Category[] = ["All", "Green", "Roasted", "Drip"];
+const products = [
+  { id: "GREEN" as const, number: "01", title: "Green Coffee", subtitle: "Freshly processed · Traceable lots", image: "https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=1200&q=88" },
+  { id: "ROAST" as const, number: "02", title: "Roasted Coffee", subtitle: "Light · Medium · Dark", image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=1200&q=88" },
+  { id: "DRIP" as const, number: "03", title: "Drip Coffee", subtitle: "A little ritual, wherever you are", image: "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=1200&q=88" }
+];
 
 export default function Home() {
-  const [language, setLanguage] = useState<Language>("TH");
-  const [introOpen, setIntroOpen] = useState(true);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [category, setCategory] = useState<Category>("All");
-  const [submitted, setSubmitted] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const t = copy[language];
+  const [lang, setLang] = useState<Language>("TH");
+  const [intro, setIntro] = useState(true);
+  const [menu, setMenu] = useState(false);
+  const [modal, setModal] = useState(false);
+  const [filter, setFilter] = useState<Category>("ALL");
+  const [progress, setProgress] = useState(0);
+  const t = content[lang];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    if (!introOpen) return;
-    const timer = window.setTimeout(() => setIntroOpen(false), 4200);
-    return () => window.clearTimeout(timer);
-  }, [introOpen]);
+    const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16, rootMargin: "0px 0px -5% 0px" });
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
-    document.body.style.overflow = introOpen || modalOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
+    document.body.style.overflow = intro || modal ? "hidden" : "";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setIntro(false); setModal(false); setMenu(false); }
     };
-  }, [introOpen, modalOpen]);
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
+  }, [intro, modal]);
 
-  function scrollTo(id: string) {
-    setMenuOpen(false);
+  const closeMenu = (id: string) => {
+    setMenu(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  }
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
-  }
+  };
 
   return (
     <main>
-      <div className={`site-shell ${scrolled ? "is-scrolled" : ""}`}>
-        <header className="site-header">
-          <a className="wordmark" href="#top" aria-label="REd.Coffee home">REd<span>.</span><small>COFFEE</small></a>
-          <nav className={menuOpen ? "main-nav nav-open" : "main-nav"} aria-label="Main navigation">
-            <button onClick={() => scrollTo("origin")}>{t.nav[0]}</button>
-            <button onClick={() => scrollTo("process")}>{t.nav[1]}</button>
-            <button onClick={() => scrollTo("collection")}>{t.nav[2]}</button>
-            <button onClick={() => scrollTo("philosophy")}>{t.nav[3]}</button>
-          </nav>
-          <div className="header-actions">
-            <button className="language-toggle" onClick={() => setLanguage(language === "TH" ? "EN" : "TH")} aria-label="Switch language">{language === "TH" ? "EN" : "TH"}</button>
-            <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu"><span /><span /></button>
-          </div>
-        </header>
-      </div>
+      <div className="reading-progress" style={{ transform: `scaleX(${progress / 100})` }} />
+      <header className="header">
+        <a className="logo" href="#top" aria-label="REd.Coffee">REd<span>.</span><small>COFFEE</small></a>
+        <nav className={menu ? "nav nav-open" : "nav"} aria-label="Main navigation">
+          <button onClick={() => closeMenu("origin")}>{t.nav[0]}</button>
+          <button onClick={() => closeMenu("process")}>{t.nav[1]}</button>
+          <button onClick={() => closeMenu("lots")}>{t.nav[2]}</button>
+          <button onClick={() => closeMenu("philosophy")}>{t.nav[3]}</button>
+        </nav>
+        <div className="header-tools">
+          <button className="lang" onClick={() => setLang(lang === "TH" ? "EN" : "TH")}>{lang === "TH" ? "EN" : "TH"}</button>
+          <button className="menu-button" onClick={() => setMenu(!menu)} aria-label="Toggle navigation"><span/><span/></button>
+        </div>
+      </header>
 
       <section className="hero" id="top">
-        <div className="hero-image" />
-        <div className="hero-grain" />
+        <div className="hero-bg" />
+        <div className="hero-shade" />
         <div className="hero-content">
           <p className="eyebrow">{t.eyebrow}</p>
-          <h1><span>{t.heroLine1}</span><span>{t.heroLine2}</span><span className="outline-word">{t.heroLine3}</span></h1>
-          <p className="hero-copy">{t.heroText}</p>
-          <button className="text-link light-link" onClick={() => scrollTo("origin")}><span>{t.explore}</span><i>↘</i></button>
+          <h1><span>{t.heroA}</span><span>{t.heroB}</span><em>{t.heroC}</em></h1>
+          <p className="hero-description">{t.heroText}</p>
+          <button className="underlink underlink-light" onClick={() => closeMenu("origin")}>{t.discover}<span>↘</span></button>
         </div>
-        <div className="hero-side-note">EST. IN THE MAKING <span>—</span> THAILAND</div>
-        <div className="hero-bottom"><span>SCROLL TO DISCOVER</span><span className="scroll-line" /><span>01 — 04</span></div>
+        <div className="hero-coordinate">18°47&apos;N / 98°59&apos;E<br/>FIELD NOTES — 001</div>
+        <div className="hero-bottom"><span>{t.scroll}</span><i/><span>01 / 05</span></div>
       </section>
 
-      <section className="manifesto section-pad" id="story">
-        <div className="section-index">{t.introKicker}</div>
-        <div className="manifesto-main">
-          <h2>{t.introTitle}</h2>
-          <div className="manifesto-aside"><span className="red-mark">R.</span><p>{t.introBody}</p><button className="text-link" onClick={() => scrollTo("philosophy")}><span>{t.story}</span><i>↗</i></button></div>
+      <section className="opening section-light" id="origin">
+        <div className="opening-top" data-reveal><span>{t.introLabel}</span><span>REd.COFFEE — FIELD JOURNAL</span></div>
+        <div className="opening-grid">
+          <h2 data-reveal>{t.introTitle}</h2>
+          <div className="opening-aside" data-reveal><b>R.</b><p>{t.introBody}</p></div>
         </div>
-        <div className="manifesto-foot"><span>REd.COFFEE / FIELD NOTES</span><span>CHIANG MAI · THAILAND</span></div>
+        <div className="opening-image" data-reveal><span>THE LAND BEFORE THE CUP</span></div>
       </section>
 
-      <section className="origin-section" id="origin">
-        <div className="origin-photo"><div className="photo-caption">THE BEGINNING IS NEVER JUST ONE THING.</div></div>
-        <div className="origin-copy section-pad">
-          <p className="section-index">{t.originLabel}</p>
+      <section className="origin-story">
+        <div className="origin-image" role="img" aria-label="Coffee growing landscape" />
+        <div className="origin-text" data-reveal>
+          <p className="kicker">{t.originKicker}</p>
           <h2>{t.originTitle}</h2>
-          <p className="body-copy">{t.originBody}</p>
-          <div className="vertical-stamp">SOURCE / SEASON / PEOPLE</div>
+          <p>{t.originBody}</p>
+          <span className="side-note">ORIGIN / SEASON / PEOPLE</span>
         </div>
       </section>
 
-      <section className="process-section section-pad" id="process">
-        <div className="process-heading">
-          <p className="section-index">{t.processLabel}</p>
-          <h2>{t.processTitle}</h2>
-          <p className="body-copy">{t.processBody}</p>
-        </div>
-        <div className="process-visual">
-          <div className="process-image" />
-          <div className="process-steps">
-            {["CHERRY", "FERMENT", "DRY", "GREEN", "ROAST"].map((step, index) => <div className="process-step" key={step}><span>0{index + 1}</span><b>{step}</b><i>↗</i></div>)}
-          </div>
-          <span className="process-note">A LOT IS A JOURNEY, NOT JUST A NUMBER.</span>
-        </div>
-      </section>
-
-      <section className="collection-section section-pad" id="collection">
-        <div className="collection-top">
-          <div><p className="section-index">{t.collectionLabel}</p><h2>{t.collectionTitle}</h2></div>
-          <p className="body-copy">{t.collectionBody}</p>
-        </div>
-        <div className="collection-toolbar">
-          <span>{t.planned}</span>
-          <div className="filters" role="group" aria-label="Product category">
-            {categories.map((item) => <button key={item} className={category === item ? "active" : ""} onClick={() => setCategory(item)}>{item === "All" ? t.all : item === "Green" ? t.green : item === "Roasted" ? t.roasted : t.drip}</button>)}
+      <section className="process section-dark" id="process">
+        <div className="process-intro" data-reveal><p className="kicker">{t.processKicker}</p><h2>{t.processTitle}</h2><p>{t.processBody}</p></div>
+        <div className="process-stage" data-reveal>
+          <div className="process-photo" />
+          <div className="process-list">
+            {[t.step1,t.step2,t.step3,t.step4,t.step5].map((step,i)=><div className="process-item" key={step}><span>0{i+1}</span><b>{step}</b><i>↗</i></div>)}
           </div>
         </div>
-        <div className="collection-grid">
-          {(category === "All" || category === "Green") && <article className="collection-card green-card"><div className="card-image" /><div className="card-meta"><span>01 / GREEN COFFEE</span><span>PLANNED</span></div><h3>{t.green}</h3><p>Fresh beginnings. Traceable lots.</p></article>}
-          {(category === "All" || category === "Roasted") && <article className="collection-card roast-card"><div className="card-image" /><div className="card-meta"><span>02 / ROASTED</span><span>PLANNED</span></div><h3>{t.roasted}</h3><p>Light · Medium · Dark</p></article>}
-          {(category === "All" || category === "Drip") && <article className="collection-card drip-card"><div className="card-image" /><div className="card-meta"><span>03 / DRIP</span><span>PLANNED</span></div><h3>{t.drip}</h3><p>A little ritual, wherever you are.</p></article>}
+        <div className="process-caption">FROM CHERRY TO CHARACTER — EVERY DETAIL MATTERS.</div>
+      </section>
+
+      <section className="lot-section" id="lots">
+        <div className="lot-photo" />
+        <div className="lot-copy" data-reveal><p className="kicker">{t.lotKicker}</p><h2>{t.lotTitle}</h2><p>{t.lotBody}</p><button className="underlink underlink-light" onClick={() => setModal(true)}>{t.cta}<span>↗</span></button></div>
+        <div className="lot-stamp">LOT<br/>TRACE<br/>R.</div>
+      </section>
+
+      <section className="collection section-light">
+        <div className="collection-heading" data-reveal><div><p className="kicker">{t.collectionKicker}</p><h2>{t.collectionTitle}</h2></div><p>{t.collectionBody}</p></div>
+        <div className="collection-controls"><span>{t.badge}</span><div className="filters" role="group" aria-label="Filter product categories">
+          {(["ALL","GREEN","ROAST","DRIP"] as Category[]).map((key)=><button key={key} className={filter===key?"selected":""} onClick={()=>setFilter(key)}>{key==="ALL"?t.all:key==="GREEN"?t.green:key==="ROAST"?t.roast:t.drip}</button>)}
+        </div></div>
+        <div className="product-grid">
+          {products.filter(p=>filter==="ALL"||p.id===filter).map(p=><article className="product" key={p.id}><div className="product-image" style={{backgroundImage:`url("${p.image}")`}}/><div className="product-meta"><span>{p.number} / {p.id}</span><span>{t.planned}</span></div><h3>{p.id==="GREEN"?t.green:p.id==="ROAST"?t.roast:t.drip}</h3><p>{p.subtitle}</p></article>)}
         </div>
-        <p className="availability-note">NO PRODUCTS AVAILABLE FOR PURCHASE YET · COLLECTION PREVIEW</p>
+        <p className="collection-foot">{t.unavailable}</p>
       </section>
 
-      <section className="limited-section">
-        <div className="limited-image" />
-        <div className="limited-content section-pad">
-          <p className="section-index">{t.lotLabel}</p>
-          <h2>{t.lotTitle}</h2>
-          <p className="body-copy">{t.lotBody}</p>
-          <button className="text-link light-link" onClick={() => { setSubmitted(false); setModalOpen(true); }}><span>{t.notify}</span><i>↗</i></button>
-          <span className="limited-number">LOT<br />NO. 001</span>
-        </div>
+      <section className="philosophy" id="philosophy">
+        <div className="philosophy-bg"/>
+        <div className="philosophy-copy" data-reveal><p className="kicker">{t.transparency}</p><h2>{t.transparencyTitle}</h2><p>{t.transparencyBody}</p></div>
+        <div className="philosophy-mark">REd<span>.</span></div>
       </section>
 
-      <section className="philosophy-section section-pad" id="philosophy">
-        <p className="section-index">{t.manifesto}</p>
-        <h2>{t.manifestoTitle}</h2>
-        <p className="body-copy">{t.manifestoBody}</p>
-        <div className="philosophy-seal">R<span>.</span></div>
+      <section className="closing">
+        <p className="kicker">{t.ctaKicker}</p><h2>{t.ctaTitle}</h2><p>{t.ctaBody}</p><button className="underlink underlink-light" onClick={()=>setModal(true)}>{t.cta}<span>↗</span></button>
       </section>
 
-      <footer className="site-footer">
-        <div className="footer-top"><a className="footer-wordmark" href="#top">REd<span>.</span></a><p>{t.footerLine}</p><button onClick={() => scrollTo("top")}>BACK TO TOP ↑</button></div>
-        <div className="footer-bottom"><span>© REd.COFFEE</span><span>{t.footerNote}</span><span>THAILAND</span></div>
-      </footer>
+      <footer className="footer"><a className="logo" href="#top">REd<span>.</span></a><p>{t.footer}</p><button onClick={()=>window.scrollTo({top:0,behavior:"smooth"})}>{t.back} ↑</button><small>© REd.COFFEE · THAILAND</small></footer>
 
-      {introOpen && <div className="intro-screen" aria-label="REd.Coffee introduction"><div className="intro-orb" /><div className="intro-center"><span>THE WORLD OF</span><strong>REd<span>.</span></strong><small>COFFEE / THAILAND</small></div><button onClick={() => setIntroOpen(false)}>{t.enter} ↗</button><button className="intro-skip" onClick={() => setIntroOpen(false)}>{t.skip}</button><div className="intro-progress" /></div>}
+      {intro && <div className="intro" role="dialog" aria-modal="true" aria-label="REd.Coffee cinematic introduction">
+        <div className="intro-landscape"/><div className="intro-vignette"/>
+        <div className="intro-copy"><span>AN ORIGIN STORY</span><strong>REd<span>.</span></strong><small>COFFEE / THAILAND</small></div>
+        <div className="intro-actions"><button onClick={()=>setIntro(false)}>{t.enter}<span>↗</span></button><button className="skip" onClick={()=>setIntro(false)}>{t.skip}</button></div>
+        <div className="intro-bottom">FROM THE LAND. BY HAND. WITH INTENTION.</div>
+      </div>}
 
-      {modalOpen && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setModalOpen(false); }}><section className="interest-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button className="modal-close" onClick={() => setModalOpen(false)} aria-label={t.close}>×</button><p className="section-index">REd.COFFEE / FIELD NOTES</p><h2 id="modal-title">{t.notify}</h2>{submitted ? <p className="form-success">{t.formSuccess}</p> : <form onSubmit={handleSubmit}><label htmlFor="interest-email">{t.email}</label><input id="interest-email" type="email" placeholder="name@example.com" required /><button className="submit-button" type="submit">{t.send} ↗</button></form>}<p className="form-note">{t.formNote}</p></section></div>}
+      {modal && <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setModal(false);}}><section className="lot-modal" role="dialog" aria-modal="true" aria-labelledby="lot-modal-title"><button className="modal-x" onClick={()=>setModal(false)} aria-label="Close">×</button><p className="kicker">REd.COFFEE / LOT PROTOCOL</p><h2 id="lot-modal-title">{t.modalTitle}</h2><p>{t.modalBody}</p><button className="modal-done" onClick={()=>setModal(false)}>{t.modalClose} ↗</button></section></div>}
     </main>
   );
 }
