@@ -113,14 +113,14 @@ export default function Home() {
     const startY = window.scrollY;
     const headerOffset = window.innerWidth <= 650 ? 66 : 82;
     const targetY = target.getBoundingClientRect().top + startY - headerOffset;
-    if (reduceMotion) { window.scrollTo(0, targetY); return; }
+    if (reduceMotion) { window.scrollTo({ top: targetY, behavior: "instant" }); return; }
     const distance = targetY - startY;
     const duration = 1450;
     const startTime = performance.now();
     const animateScroll = (now: number) => {
       const elapsed = Math.min((now - startTime) / duration, 1);
       const eased = elapsed < 0.5 ? 4 * elapsed * elapsed * elapsed : 1 - Math.pow(-2 * elapsed + 2, 3) / 2;
-      window.scrollTo(0, startY + distance * eased);
+      window.scrollTo({ top: startY + distance * eased, behavior: "instant" });
       if (elapsed < 1) scrollFrame.current = window.requestAnimationFrame(animateScroll);
       else scrollFrame.current = null;
     };
