@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Language = "TH" | "EN";
 type Category = "ALL" | "GREEN" | "ROAST" | "DRIP";
@@ -66,6 +66,7 @@ export default function Home() {
   const [modal, setModal] = useState(false);
   const [filter, setFilter] = useState<Category>("ALL");
   const [progress, setProgress] = useState(0);
+  const scrollFrame = useRef<number | null>(null);
   const t = content[lang];
 
   useEffect(() => {
@@ -105,7 +106,25 @@ export default function Home() {
 
   const closeMenu = (id: string) => {
     setMenu(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (scrollFrame.current !== null) window.cancelAnimationFrame(scrollFrame.current);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const startY = window.scrollY;
+    const headerOffset = window.innerWidth <= 650 ? 66 : 82;
+    const targetY = target.getBoundingClientRect().top + startY - headerOffset;
+    if (reduceMotion) { window.scrollTo(0, targetY); return; }
+    const distance = targetY - startY;
+    const duration = 1450;
+    const startTime = performance.now();
+    const animateScroll = (now: number) => {
+      const elapsed = Math.min((now - startTime) / duration, 1);
+      const eased = elapsed < 0.5 ? 4 * elapsed * elapsed * elapsed : 1 - Math.pow(-2 * elapsed + 2, 3) / 2;
+      window.scrollTo(0, startY + distance * eased);
+      if (elapsed < 1) scrollFrame.current = window.requestAnimationFrame(animateScroll);
+      else scrollFrame.current = null;
+    };
+    scrollFrame.current = window.requestAnimationFrame(animateScroll);
   };
 
   return (
