@@ -115,7 +115,8 @@ export default function Home() {
     const targetY = target.getBoundingClientRect().top + startY - headerOffset;
     if (reduceMotion) { window.scrollTo({ top: targetY, behavior: "instant" }); return; }
     const distance = targetY - startY;
-    const duration = 1450;
+    // Keep navigation deliberately slow: longer journeys receive more time.
+    const duration = Math.min(7000, Math.max(3200, Math.abs(distance) * 1.15));
     const startTime = performance.now();
     const animateScroll = (now: number) => {
       const elapsed = Math.min((now - startTime) / duration, 1);
