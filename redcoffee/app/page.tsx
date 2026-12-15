@@ -130,6 +130,10 @@ export default function Home() {
 
   return (
     <main>
+      <div className="announcement-bar">
+        <span>{lang === "TH" ? "FIELD NOTE 001 — จากสวนกาแฟเชียงใหม่" : "FIELD NOTE 001 — FROM THE HIGHLANDS OF CHIANG MAI"}</span>
+        <button onClick={() => closeMenu("origin")}>{lang === "TH" ? "สำรวจต้นกำเนิด" : "EXPLORE THE ORIGIN"} <span>↗</span></button>
+      </div>
       <div className="reading-progress" style={{ transform: `scaleX(${progress / 100})` }} />
       <header className={progress > 0.2 ? "header header-scrolled" : "header"}>
         <a className="logo" href="#top" aria-label="REd.Coffee">REd<span>.</span><small>COFFEE</small></a>
