@@ -108,7 +108,7 @@ export default function Home() {
   return (
     <main>
       <div className="reading-progress" style={{ transform: `scaleX(${progress / 100})` }} />
-      <header className="header">
+      <header className={progress > 0.2 ? "header header-scrolled" : "header"}>
         <a className="logo" href="#top" aria-label="REd.Coffee">REd<span>.</span><small>COFFEE</small></a>
         <nav className={menu ? "nav nav-open" : "nav"} aria-label="Main navigation">
           <button onClick={() => closeMenu("origin")}>{t.nav[0]}</button>
