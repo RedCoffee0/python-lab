@@ -111,7 +111,7 @@ export default function Home() {
     if (scrollFrame.current !== null) window.cancelAnimationFrame(scrollFrame.current);
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const startY = window.scrollY;
-    const headerOffset = window.innerWidth <= 650 ? 66 : 82;
+    const headerOffset = window.innerWidth <= 650 ? 94 : 112;
     const targetY = target.getBoundingClientRect().top + startY - headerOffset;
     if (reduceMotion) { window.scrollTo({ top: targetY, behavior: "instant" }); return; }
     const distance = targetY - startY;
