@@ -61,6 +61,7 @@ const products = [
 export default function Home() {
   const [lang, setLang] = useState<Language>("TH");
   const [intro, setIntro] = useState(true);
+  const [introClosing, setIntroClosing] = useState(false);
   const [menu, setMenu] = useState(false);
   const [modal, setModal] = useState(false);
   const [filter, setFilter] = useState<Category>("ALL");
@@ -81,10 +82,7 @@ export default function Home() {
     const nodes = document.querySelectorAll<HTMLElement>("[data-reveal]");
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
       });
     }, { threshold: 0.16, rootMargin: "0px 0px -5% 0px" });
     nodes.forEach((node) => observer.observe(node));
@@ -94,11 +92,16 @@ export default function Home() {
   useEffect(() => {
     document.body.style.overflow = intro || modal ? "hidden" : "";
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setIntro(false); setModal(false); setMenu(false); }
+      if (event.key === "Escape") { if (intro) setIntroClosing(true); setModal(false); setMenu(false); }
     };
     window.addEventListener("keydown", onKey);
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
   }, [intro, modal]);
+
+  const dismissIntro = () => setIntroClosing(true);
+  const closeIntroAfterFade = (event: React.TransitionEvent<HTMLDivElement>) => {
+    if (event.target === event.currentTarget && introClosing) setIntro(false);
+  };
 
   const closeMenu = (id: string) => {
     setMenu(false);
@@ -194,10 +197,10 @@ export default function Home() {
 
       <footer className="footer"><a className="logo" href="#top">REd<span>.</span></a><p>{t.footer}</p><button onClick={()=>window.scrollTo({top:0,behavior:"smooth"})}>{t.back} ↑</button><small>© REd.COFFEE · THAILAND</small></footer>
 
-      {intro && <div className="intro" role="dialog" aria-modal="true" aria-label="REd.Coffee cinematic introduction">
+      {intro && <div className={introClosing ? "intro intro-closing" : "intro"} onTransitionEnd={closeIntroAfterFade} role="dialog" aria-modal="true" aria-label="REd.Coffee cinematic introduction">
         <div className="intro-landscape"/><div className="intro-vignette"/>
         <div className="intro-copy"><span>AN ORIGIN STORY</span><strong>REd<span>.</span></strong><small>COFFEE / THAILAND</small></div>
-        <div className="intro-actions"><button onClick={()=>setIntro(false)}>{t.enter}<span>↗</span></button><button className="skip" onClick={()=>setIntro(false)}>{t.skip}</button></div>
+        <div className="intro-actions"><button onClick={dismissIntro}>{t.enter}<span>↗</span></button><button className="skip" onClick={dismissIntro}>{t.skip}</button></div>
         <div className="intro-bottom">FROM THE LAND. BY HAND. WITH INTENTION.</div>
       </div>}
 
