@@ -137,7 +137,7 @@ export default function Home() {
       <div className="reading-progress" style={{ transform: `scaleX(${progress / 100})` }} />
       <header className={progress > 0.2 ? "header header-scrolled" : "header"}>
         <a className="logo" href="#top" aria-label="REd.Coffee">REd<span>.</span><small>COFFEE</small></a>
-        <nav className={menu ? "nav nav-open" : "nav"} aria-label="Main navigation">
+        <nav id="main-navigation" className={menu ? "nav nav-open" : "nav"} aria-label="Main navigation">
           <button onClick={() => closeMenu("origin")}>{t.nav[0]}</button>
           <button onClick={() => closeMenu("process")}>{t.nav[1]}</button>
           <button onClick={() => closeMenu("lots")}>{t.nav[2]}</button>
@@ -145,7 +145,7 @@ export default function Home() {
         </nav>
         <div className="header-tools">
           <button className="lang" onClick={() => setLang(lang === "TH" ? "EN" : "TH")}>{lang === "TH" ? "EN" : "TH"}</button>
-          <button className="menu-button" onClick={() => setMenu(!menu)} aria-label="Toggle navigation"><span/><span/></button>
+          <button className="menu-button" onClick={() => setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu} aria-controls="main-navigation"><span/><span/></button>
         </div>
       </header>
 
