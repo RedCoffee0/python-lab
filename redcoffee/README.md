@@ -2,16 +2,17 @@
 
 A premium specialty coffee project focused on traceable lots, careful processing, experimental fermentation, and a cinematic digital experience.
 
-## Website
+## Current website experience
 
-The first Next.js website implementation is in `app/`.
+The Next.js application is in `app/`.
 
-- Cinematic intro with enter and skip controls
-- Editorial homepage with origin, process, collection, limited-lot, and philosophy sections
+- Full-screen, user-controlled cinematic opening with a coffee-landscape visual
+- Editorial story sequence: origin, craft/process, lot philosophy, planned collection, and transparency
+- Scroll reading indicator and reveal-on-scroll transitions
 - Thai / English interface toggle
 - Responsive navigation and product-category filters
-- Limited-lot interest modal (front-end demonstration only)
-- Reduced-motion support
+- Lot-information modal that clearly states no reservations or sales are currently open
+- Reduced-motion support and Escape-key dismissal for overlays
 
 ## Run locally
 
@@ -23,16 +24,20 @@ npm install
 npm run dev
 ```
 
-Then open the local URL printed by Next.js (normally `http://localhost:3000`).
+## Product and operational truth
 
-## Important implementation notes
+- REd.Coffee is in its early development stage. The collection cards are category previews, not purchasable products.
+- No coffee lot is currently open for reservation or sale.
+- The lot modal is informational only. It does not collect email addresses, create reservations, or send notifications.
+- Authentication, inventory, lot genealogy, waitlist, payment, order processing, logistics, and Supabase integration are not implemented yet.
+- Current photography and fonts are externally hosted placeholders. Replace them with licensed / REd.Coffee-owned assets before production.
+- No production build or full browser/device QA has yet been run. Do not describe the site as production-ready.
 
-- Product categories are planned categories, not live purchasable products.
-- The interest form is a visual/front-end demonstration. It does not save data or send email.
-- There is no authentication, inventory, payment, order processing, or Supabase integration yet.
-- Photography currently uses externally hosted Unsplash images; replace these with approved REd.Coffee photography before production.
-- External Google Fonts are loaded by CSS.
-- The website has been committed and read back from GitHub. A production build and browser/device QA have not yet been run.
+## Design direction
+
+The experience uses original REd.Coffee content and layout decisions informed by public-facing patterns observed on Onyx Coffee Lab and Tim Wendelboe: strong origin storytelling, process transparency, clear coffee-lot information, and editorial product presentation. It does not copy their text, branding, or source code.
+
+See [docs/design-direction.md](docs/design-direction.md) for the reference analysis and implementation boundaries.
 
 ## Technical direction
 
