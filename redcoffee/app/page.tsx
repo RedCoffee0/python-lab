@@ -7,7 +7,7 @@ type Category = "ALL" | "GREEN" | "ROAST" | "DRIP";
 
 const content = {
   TH: {
-    nav: ["ต้นทาง", "การแปรรูป", "ล็อตกาแฟ", "แนวคิด"],
+    nav: ["ต้นทาง", "สายพันธุ์", "การแปรรูป", "ล็อตกาแฟ", "แนวคิด"],
     enter: "เข้าสู่สวนกาแฟ", skip: "ข้ามบทนำ", scroll: "เลื่อนเพื่อค้นพบ",
     eyebrow: "CHIANG MAI · THAILAND · SPECIALTY COFFEE",
     heroA: "BORN FROM", heroB: "THE", heroC: "DARK.",
@@ -29,7 +29,7 @@ const content = {
     badge: "กำลังพัฒนา · ยังไม่เปิดจำหน่าย"
   },
   EN: {
-    nav: ["Origin", "Process", "Coffee Lots", "Philosophy"],
+    nav: ["Origin", "Varieties", "Process", "Coffee Lots", "Philosophy"],
     enter: "Enter the garden", skip: "Skip intro", scroll: "SCROLL TO DISCOVER",
     eyebrow: "CHIANG MAI · THAILAND · SPECIALTY COFFEE",
     heroA: "BORN FROM", heroB: "THE", heroC: "DARK.",
@@ -51,6 +51,16 @@ const content = {
     badge: "IN DEVELOPMENT · NOT FOR SALE"
   }
 };
+
+const varieties = [
+  { name: "Catimor", group: "ARABICA", number: "01" },
+  { name: "Typica", group: "ARABICA", number: "02" },
+  { name: "Red Bourbon", group: "ARABICA", number: "03" },
+  { name: "Yellow Bourbon", group: "ARABICA", number: "04" },
+  { name: "Caturra", group: "ARABICA", number: "05" },
+  { name: "Catuai", group: "ARABICA", number: "06" },
+  { name: "Chumphon · Kan Yao", group: "ROBUSTA", number: "07" }
+];
 
 const products = [
   { id: "GREEN" as const, number: "01", title: "Green Coffee", subtitle: "Freshly processed · Traceable lots", image: "https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=1200&q=88" },
@@ -139,9 +149,11 @@ export default function Home() {
         <a className="logo" href="#top" aria-label="REd.Coffee">REd<span>.</span><small>COFFEE</small></a>
         <nav id="main-navigation" className={menu ? "nav nav-open" : "nav"} aria-label="Main navigation">
           <button onClick={() => closeMenu("origin")}>{t.nav[0]}</button>
-          <button onClick={() => closeMenu("process")}>{t.nav[1]}</button>
-          <button onClick={() => closeMenu("lots")}>{t.nav[2]}</button>
-          <button onClick={() => closeMenu("philosophy")}>{t.nav[3]}</button>
+          <button onClick={() => closeMenu("varieties")}>{t.nav[1]}</button>
+          <button onClick={() => closeMenu("process")}>{t.nav[2]}</button>
+          <button onClick={() => closeMenu("lots")}>{t.nav[3]}</button>
+          <button onClick={() => closeMenu("philosophy")}>{t.nav[4]}</button>
+          <div className="nav-note"><span>REd.COFFEE / FIELD JOURNAL</span><p>{lang === "TH" ? "จากผลเชอร์รี สู่เมล็ดกาแฟ ทุกขั้นตอนมีที่มา" : "From cherry to coffee bean. Every step has an origin."}</p></div>
         </nav>
         <div className="header-tools">
           <button className="lang" onClick={() => setLang(lang === "TH" ? "EN" : "TH")}>{lang === "TH" ? "EN" : "TH"}</button>
@@ -179,6 +191,22 @@ export default function Home() {
           <p>{t.originBody}</p>
           <span className="side-note">ORIGIN / SEASON / PEOPLE</span>
         </div>
+      </section>
+
+      <section className="variety-index section-dark" id="varieties">
+        <div className="variety-heading" data-reveal>
+          <div><p className="kicker">FIELD INDEX / 001</p><h2>{lang === "TH" ? "สายพันธุ์ที่อยู่ในมือเรา" : "Varieties in our hands."}</h2></div>
+          <p>{lang === "TH" ? "บันทึกสายพันธุ์ที่มีอยู่ในปัจจุบัน โดยยังไม่ใส่รายละเอียดรสชาติหรือข้อมูลแหล่งปลูกที่ยังไม่ได้ตรวจสอบ" : "A record of varieties currently on hand. Tasting notes and origin details will be added only after verification."}</p>
+        </div>
+        <div className="variety-grid">
+          {varieties.map((item) => <article className="variety-card" data-reveal key={item.number}>
+            <span className="variety-number">{item.number} / 07</span>
+            <div className="variety-orbit"><i /></div>
+            <p>{item.group}</p><h3>{item.name}</h3>
+            <span className="variety-mark">REd. / FIELD RECORD</span>
+          </article>)}
+        </div>
+        <div className="variety-foot"><span>CHIANG MAI · THAILAND</span><span>DOCUMENTED, NOT ASSUMED.</span></div>
       </section>
 
       <section className="process section-dark" id="process">
